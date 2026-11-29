@@ -1,0 +1,24 @@
+@startuml
+title Listar y buscar
+actor "Usuario / Vista" as A0
+participant "Controlador" as A1
+participant "Servicio" as A2
+participant "Repositorio" as A3
+database "MySQL" as A4
+alt Operación válida
+    A0 -> A1 : GET /productos
+    A1 -> A2 : listarProductos(busqueda, pageable)
+    A2 -> A3 : findAll o buscarPorTermino
+    A3 -> A4 : SELECT paginado
+    A4 --> A3 : Registros y total
+    A3 --> A2 : Page<Producto>
+    A2 --> A1 : Página de resultados
+    A1 --> A0 : 200 · vista index
+else Variantes y errores
+    note over A0,A4
+      Si page supera la última página, el controlador repite la consulta para esa última
+      página. Si no hay coincidencias, la vista muestra la tabla vacía. Si falla el acceso,
+      se devuelve la vista 503.
+    end note
+end
+@enduml

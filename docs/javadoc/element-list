@@ -1,0 +1,6 @@
+com.uady.arquitectura.inventario
+com.uady.arquitectura.inventario.controller
+com.uady.arquitectura.inventario.exception
+com.uady.arquitectura.inventario.model
+com.uady.arquitectura.inventario.repository
+com.uady.arquitectura.inventario.service

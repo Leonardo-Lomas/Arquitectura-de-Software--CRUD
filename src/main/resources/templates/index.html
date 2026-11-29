@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario de tienda</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script defer th:src="@{/js/inventario.js}"></script>
+</head>
+<body>
+<main class="inventario">
+    <header class="cabecera">
+        <div>
+            <p class="subtitulo">Tienda de conveniencia</p>
+            <h1>Inventario</h1>
+        </div>
+        <div class="acciones">
+            <button class="boton boton-peligro" id="eliminar-seleccion" type="button">Eliminar seleccionados</button>
+            <button class="boton boton-primario" id="abrir-crear" type="button">Agregar producto</button>
+        </div>
+    </header>
+
+    <p class="aviso exito" role="status" th:if="${mensajeExito}" th:text="${mensajeExito}"></p>
+    <p class="aviso error" role="alert" th:if="${mensajeError}" th:text="${mensajeError}"></p>
+
+    <section class="panel" aria-label="Inventario de productos">
+        <div class="barra-tabla">
+            <form class="busqueda" th:action="@{/productos}" method="get" role="search">
+                <label class="solo-lector" for="busqueda">Buscar por nombre, código o categoría</label>
+                <input type="search" id="busqueda" name="busqueda" th:value="${busqueda}"
+                       placeholder="Nombre, código o categoría">
+                <input type="hidden" name="size" th:value="${paginaProductos.size}">
+                <button class="boton boton-secundario" type="submit">Buscar</button>
+                <a th:if="${!busqueda.isBlank()}" th:href="@{/productos(size=${paginaProductos.size})}">Limpiar</a>
+            </form>
+            <p class="metadato" aria-live="polite" id="cuenta-seleccion"></p>
+        </div>
+
+        <form id="form-lote" th:action="@{/productos/eliminar-lote}" method="post"></form>
+        <div class="tabla-desplazable">
+            <table>
+                <caption class="solo-lector">Productos del inventario</caption>
+                <thead>
+                <tr>
+                    <th scope="col"><input id="seleccionar-todos" type="checkbox"
+                         aria-label="Seleccionar todos los productos de esta página"
+                         th:disabled="${paginaProductos.empty}"></th>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Código de barras</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col" class="numero">Precio (MXN)</th>
+                    <th scope="col" class="numero">Existencias</th>
+                    <th scope="col" class="numero">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="producto : ${paginaProductos.content}">
+                    <td><input class="producto-checkbox" form="form-lote" type="checkbox" name="ids"
+                               th:value="${producto.id}" th:aria-label="|Seleccionar ${producto.nombre}|"></td>
+                    <th scope="row" th:text="${producto.nombre}"></th>
+                    <td class="codigo" th:text="${producto.codigoBarras}"></td>
+                    <td th:text="${producto.categoria}"></td>
+                    <td class="numero" th:text="|$${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}|"></td>
+                    <td class="numero" th:text="${producto.stock}"></td>
+                    <td>
+                        <div class="acciones-fila">
+                            <button class="accion-fila editar" type="button"
+                                    th:aria-label="|Editar ${producto.nombre}|"
+                                    th:data-url="@{/productos/actualizar/{id}(id=${producto.id})}"
+                                    th:data-codigo-barras="${producto.codigoBarras}" th:data-nombre="${producto.nombre}"
+                                    th:data-categoria="${producto.categoria}" th:data-precio="${producto.precio}"
+                                    th:data-stock="${producto.stock}">Editar</button>
+                            <button class="accion-fila eliminar" type="button"
+                                    th:aria-label="|Eliminar ${producto.nombre}|"
+                                    th:data-url="@{/productos/eliminar/{id}(id=${producto.id})}"
+                                    th:data-nombre="${producto.nombre}">Eliminar</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${paginaProductos.empty}">
+                    <td class="vacio" colspan="7"
+                        th:text="${busqueda.isBlank() ? 'El inventario está vacío.' : 'No hay productos que coincidan con tu búsqueda.'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="pie-tabla">
+            <p class="metadato" th:text="|${paginaProductos.totalElements} productos|"></p>
+            <nav class="paginacion" aria-label="Páginas del inventario" th:if="${paginaProductos.totalPages > 1}">
+                <a th:if="${paginaProductos.hasPrevious()}"
+                   th:href="@{/productos(page=${paginaProductos.number - 1},size=${paginaProductos.size},busqueda=${busqueda})}">Anterior</a>
+                <span th:text="|Página ${paginaProductos.number + 1} de ${paginaProductos.totalPages}|"></span>
+                <a th:if="${paginaProductos.hasNext()}"
+                   th:href="@{/productos(page=${paginaProductos.number + 1},size=${paginaProductos.size},busqueda=${busqueda})}">Siguiente</a>
+            </nav>
+        </footer>
+    </section>
+</main>
+<th:block th:replace="~{fragments/modales :: modales}"></th:block>
+</body>
+</html>

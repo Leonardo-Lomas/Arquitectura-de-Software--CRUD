@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario temporalmente no disponible</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="inventario">
+    <header class="cabecera"><h1>Inventario</h1></header>
+    <section class="panel pagina-error">
+        <h2>El inventario no está disponible</h2>
+        <p>Ocurrió un problema al acceder a los datos. Vuelve a intentarlo en unos momentos.</p>
+        <a th:href="@{/productos}">Volver al inventario</a>
+    </section>
+</main>
+</body>
+</html>

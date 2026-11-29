@@ -1,0 +1,25 @@
+@startuml
+skinparam componentStyle uml2
+actor Usuario
+component "Presentación" as Vista
+component "Controlador Web" as Web
+component "Lógica de Negocio" as Servicio
+component "Persistencia y Modelo" as Persistencia
+component "Manejo de Excepciones" as Excepciones
+database "MySQL" as BD
+interface "Rutas HTTP" as HTTP
+interface "IProductoService" as IServicio
+interface "ProductoRepository" as IRepo
+interface "Excepciones de dominio" as Errores
+Usuario --> Vista
+Vista ..> HTTP
+Web - HTTP
+Web ..> IServicio
+Servicio - IServicio
+Servicio ..> IRepo
+Persistencia - IRepo
+Persistencia --> BD : JDBC
+Web ..> Errores : captura
+Servicio ..> Errores : lanza
+Excepciones - Errores
+@enduml

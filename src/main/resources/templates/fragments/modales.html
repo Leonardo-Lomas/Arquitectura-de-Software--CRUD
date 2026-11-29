@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="modales">
+    <dialog id="modal-producto" aria-labelledby="titulo-producto" th:data-abrir="${abrirFormulario}">
+        <form id="form-producto" method="post" th:object="${formulario}"
+              th:action="${edicionId == null} ? @{/productos/crear} : @{/productos/actualizar/{id}(id=${edicionId})}"
+              th:data-crear="@{/productos/crear}">
+            <h2 id="titulo-producto" th:text="${edicionId == null ? 'Agregar producto' : 'Editar producto'}"></h2>
+            <label for="codigoBarras">Código de barras</label>
+            <input type="text" th:field="*{codigoBarras}" maxlength="30" required autofocus
+                   th:errorclass="campo-invalido" aria-describedby="error-codigo">
+            <p class="error-campo" id="error-codigo" th:errors="*{codigoBarras}"></p>
+            <label for="nombre">Nombre</label>
+            <input type="text" th:field="*{nombre}" maxlength="120" required
+                   th:errorclass="campo-invalido" aria-describedby="error-nombre">
+            <p class="error-campo" id="error-nombre" th:errors="*{nombre}"></p>
+            <label for="categoria">Categoría</label>
+            <input type="text" th:field="*{categoria}" maxlength="60" required
+                   th:errorclass="campo-invalido" aria-describedby="error-categoria">
+            <p class="error-campo" id="error-categoria" th:errors="*{categoria}"></p>
+            <div class="campos-numericos">
+                <div>
+                    <label for="precio">Precio (MXN)</label>
+                    <input type="number" th:field="*{precio}" min="0.01" max="99999999.99" step="0.01" required
+                           th:errorclass="campo-invalido" aria-describedby="error-precio">
+                    <p class="error-campo" id="error-precio" th:errors="*{precio}"></p>
+                </div>
+                <div>
+                    <label for="stock">Existencias</label>
+                    <input type="number" th:field="*{stock}" min="0" max="2147483647" step="1" required
+                           th:errorclass="campo-invalido" aria-describedby="error-stock">
+                    <p class="error-campo" id="error-stock" th:errors="*{stock}"></p>
+                </div>
+            </div>
+            <div class="acciones modal-acciones">
+                <button class="boton boton-secundario" type="button" data-cerrar>Cancelar</button>
+                <button class="boton boton-primario" type="submit">Guardar producto</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="modal-eliminar" aria-labelledby="titulo-eliminar" aria-describedby="detalle-eliminar">
+        <h2 id="titulo-eliminar">Confirmar eliminación</h2>
+        <p id="detalle-eliminar"></p>
+        <form id="form-individual" method="post"></form>
+        <div class="acciones modal-acciones">
+            <button class="boton boton-secundario" type="button" data-cerrar autofocus>Cancelar</button>
+            <button class="boton boton-peligro" id="confirmar-eliminar" type="submit">Eliminar</button>
+        </div>
+    </dialog>
+</th:block>
+</body>
+</html>

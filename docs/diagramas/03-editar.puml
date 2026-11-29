@@ -1,0 +1,23 @@
+@startuml
+title Editar producto
+actor "Usuario / Vista" as A0
+participant "Controlador" as A1
+participant "Servicio" as A2
+participant "Repositorio" as A3
+database "MySQL" as A4
+alt Operación válida
+    A0 -> A1 : POST /productos/actualizar/{id}
+    A1 -> A2 : actualizarProducto(id, formulario)
+    A2 -> A3 : findById + consulta de código
+    A3 -> A4 : SELECT por ID y código
+    A2 -> A3 : Actualiza la entidad gestionada
+    A3 -> A4 : UPDATE al confirmar la transacción
+    A1 --> A0 : 302 · confirmación en el listado
+else Variantes y errores
+    note over A0,A4
+      Si no existe el ID se lanza ProductoNoEncontradoException. Un código usado por otro
+      producto causa OperacionInventarioException. Errores de campos reabren el modal de
+      edición.
+    end note
+end
+@enduml
