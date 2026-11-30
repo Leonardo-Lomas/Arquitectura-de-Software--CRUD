@@ -30,7 +30,7 @@ MySQL necesita que el usuario de la aplicación pueda consultar, insertar, actua
 
 Thymeleaf presenta la tabla y los formularios. `ProductoController` traduce las peticiones HTTP y usa el contrato `IProductoService`. `ProductoServiceImpl` valida las reglas y delimita cada transacción. `ProductoRepository` delega el acceso a MySQL a Spring Data JPA. `GlobalExceptionHandler` traduce excepciones de dominio y persistencia a respuestas para el usuario.
 
-- [Documento de arquitectura](docs/Arquitectura_Proyecto_Final.pdf)
+- [Documento de arquitectura](docs/Arquitectura_FINAL.pdf)
 - [Diagramas UML editables](docs/diagramas)
 - [Javadoc HTML](docs/javadoc/index.html)
 
@@ -38,5 +38,6 @@ Para compilar y generar de nuevo la documentación se usan `mvn package` y `mvn 
 
 ## Demostración
 
-La sección «Caso de uso» del documento de arquitectura incluye el recorrido para grabar la demostración. El enlace a YouTube se agrega cuando se publique el video.
+La sección «Caso de uso» del documento de arquitectura incluye el recorrido para grabar la demostración.
+<https://youtu.be/SNNJidkRrT0>
 
