@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title MySQL 8.0
+title MySQL 8.4
 
-set "MYSQL_BIN=%ProgramFiles%\MySQL\MySQL Server 8.0\bin"
-set "MYSQL_CONFIG=%ProgramData%\MySQL\MySQL Server 8.0\my.ini"
+set "MYSQL_BIN=%ProgramFiles%\MySQL\MySQL Server 8.4\bin"
+set "MYSQL_CONFIG=%ProgramData%\MySQL\MySQL Server 8.4\my.ini"
 
 if not exist "%MYSQL_BIN%\mysqld.exe" (
     echo No se encontro mysqld.exe en "%MYSQL_BIN%".
