@@ -38,5 +38,6 @@ Para compilar y generar de nuevo la documentación se usan `mvn package` y `mvn 
 
 ## Demostración
 
-La sección «Caso de uso» del documento de arquitectura incluye el recorrido para grabar la demostración. El enlace a YouTube se agrega cuando se publique el video.
+La sección «Caso de uso» del documento de arquitectura incluye el recorrido para grabar la demostración.
+<https://youtu.be/SNNJidkRrT0>
 
